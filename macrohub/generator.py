@@ -48,8 +48,8 @@ def validate(profile, catalog):
                              **profile.get("settings", {}).get("arrowKeys", {})}
 
     menu = keys.canon(settings["menuKey"])
-    if menu not in keys.MENU_KEYS:
-        raise ProfileError(f"settings.menuKey must be one of {sorted(keys.MENU_KEYS)}")
+    if menu is None:
+        raise ProfileError(f"settings.menuKey {settings['menuKey']!r} is not an allowed key")
     settings["menuKey"] = menu
     if settings["menuMode"] != "hold":
         raise ProfileError('settings.menuMode: only "hold" is supported')

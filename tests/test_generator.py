@@ -53,7 +53,7 @@ class Validation(unittest.TestCase):
 
     def test_bad_settings(self):
         for s in ({"chainTimeoutMs": 0}, {"keyDelayMs": "x"}, {"gameExe": 'a" b.exe'},
-                  {"menuKey": "F1"}, {"menuMode": "toggle"}, {"passThrough": 1}):
+                  {"menuKey": "Not A Key!"}, {"menuMode": "toggle"}, {"passThrough": 1}):
             with self.assertRaises(g.ProfileError, msg=s):
                 g.validate(prof(**s), CAT)
 

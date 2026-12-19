@@ -166,8 +166,10 @@ class App(ttk.Frame):
         self.game_exe = tk.StringVar()
         self.dir_keys = {d: tk.StringVar(value=keys.ARROW_KEYS[d]) for d in "UDLR"}
         ttk.Label(st, text="Stratagem menu key (held)").grid(row=0, column=0, sticky="w")
-        ttk.Combobox(st, textvariable=self.menu_key, values=sorted(keys.MENU_KEYS), state="readonly",
-                     width=10).grid(row=0, column=1, sticky="w")
+        self.menu_combo = ttk.Combobox(st, textvariable=self.menu_key, values=keys.MENU_KEY_CHOICES,
+                                       state="readonly", width=10)
+        self.menu_combo.grid(row=0, column=1, sticky="w")
+        self.menu_combo.bind("<Key>", self._on_menu_key)
         ttk.Label(st, text="Key delay (ms)").grid(row=0, column=2, sticky="w", padx=(12, 0))
         ttk.Spinbox(st, textvariable=self.key_delay, from_=1, to=500, width=6).grid(row=0, column=3, sticky="w")
         ttk.Label(st, text="Chain max gap (ms)").grid(row=1, column=0, sticky="w")
@@ -220,6 +222,16 @@ class App(ttk.Frame):
         return self.catalog_rows[int(sel[0])]["name"] if sel else None
 
     # ---------- trigger capture ----------
+    def _on_menu_key(self, event):
+        """Menu key box: any key press sets it. Letters/digits arrive as events;
+        modifiers and function keys arrive as KeyPress with a keycode."""
+        k = key_from_event(event.keysym, event.keycode)
+        if k is None:
+            self.bell()
+            return "break"
+        self.menu_key.set(k)
+        return "break"
+
     def toggle_record(self):
         self.recording = not self.recording
         if self.recording:
