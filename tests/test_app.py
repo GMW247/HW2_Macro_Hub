@@ -152,6 +152,24 @@ class AppTest(unittest.TestCase):
         self.a.stop_macros()
         self.assertTrue(wait_for(lambda: not self.a.runner.is_running()), "macro script did not stop")
 
+    def test_direction_keys_saved(self):
+        self.a.dir_keys["U"].set("W")
+        self.a.dir_keys["D"].set("S")
+        self.a.dir_keys["L"].set("A")
+        self.a.dir_keys["R"].set("D")
+        self.a.save_profile()
+        saved = json.loads(self.profile.read_text())
+        self.assertEqual(saved["settings"]["arrowKeys"], {"U": "W", "D": "S", "L": "A", "R": "D"})
+
+    def test_direction_key_conflict_rejected(self):
+        # A trigger may not use a key that is also a direction key.
+        self.select("Reinforce")
+        self.a.dir_keys["U"].set("F1")
+        self.a.trigger = ["F1"]
+        self.a.add_binding()
+        self.assertIn("cannot be a trigger", self.errors[-1])
+        self.assertEqual(len(self.a.bindings), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
