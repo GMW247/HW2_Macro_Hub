@@ -14,7 +14,11 @@ _MODIFIERS = {"LCtrl", "RCtrl", "LShift", "RShift", "LAlt", "RAlt"}
 TRIGGER_KEYS = _SINGLE | _FKEYS | _NUMPAD | _MOUSE | _NAMED | _MODIFIERS
 MENU_KEYS = {"LCtrl", "RCtrl", "LShift", "RShift", "LAlt", "RAlt"}
 DIRECTION_KEYS = {"Up", "Down", "Left", "Right"}
-_CANON = {k.lower(): k for k in TRIGGER_KEYS}
+# In-game stratagem direction keys, user-changeable. Default spelling = arrow keys.
+ARROW_KEYS = {"U": "Up", "D": "Down", "L": "Left", "R": "Right"}
+# Keys allowed as direction keys: anything a trigger can be, plus the four arrow names.
+ARROW_KEY_CHOICES = sorted(TRIGGER_KEYS | DIRECTION_KEYS)
+_CANON = {k.lower(): k for k in TRIGGER_KEYS | DIRECTION_KEYS}
 GAME_EXE_RE = re.compile(r"^[A-Za-z0-9_.\-]{1,64}\.exe$")
 
 

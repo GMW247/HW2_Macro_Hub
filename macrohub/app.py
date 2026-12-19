@@ -164,6 +164,7 @@ class App(ttk.Frame):
         self.chain_timeout = tk.IntVar()
         self.pass_through = tk.BooleanVar()
         self.game_exe = tk.StringVar()
+        self.dir_keys = {d: tk.StringVar(value=keys.ARROW_KEYS[d]) for d in "UDLR"}
         ttk.Label(st, text="Stratagem menu key (held)").grid(row=0, column=0, sticky="w")
         ttk.Combobox(st, textvariable=self.menu_key, values=sorted(keys.MENU_KEYS), state="readonly",
                      width=10).grid(row=0, column=1, sticky="w")
@@ -174,9 +175,24 @@ class App(ttk.Frame):
                     width=8).grid(row=1, column=1, sticky="w")
         ttk.Label(st, text="Game exe").grid(row=1, column=2, sticky="w", padx=(12, 0))
         ttk.Entry(st, textvariable=self.game_exe, width=18).grid(row=1, column=3, sticky="w")
+        # Stratagem direction keys: what the script sends for each U/D/L/R input.
+        ttk.Label(st, text="Direction keys (Up / Down / Left / Right)").grid(
+            row=2, column=0, columnspan=4, sticky="w", pady=(6, 0))
+        dirrow = ttk.Frame(st)
+        dirrow.grid(row=3, column=0, columnspan=4, sticky="w")
+        for i, d in enumerate("UDLR"):
+            ttk.Label(dirrow, text=d).grid(row=0, column=i * 2, sticky="w")
+            cb = ttk.Combobox(dirrow, textvariable=self.dir_keys[d], values=keys.ARROW_KEY_CHOICES,
+                              state="readonly", width=8)
+            cb.grid(row=0, column=i * 2 + 1, sticky="w", padx=(2, 8))
+            cb.bind("<Key>", lambda e: "break")  # typing into the box is not key capture
+        ttk.Label(dirrow, text="(keys the script sends for each code input)",
+                  foreground="#666").grid(row=0, column=8, sticky="w")
         ttk.Checkbutton(st, text="Trigger keys still reach the game", variable=self.pass_through).grid(
-            row=2, column=0, columnspan=4, sticky="w")
+            row=4, column=0, columnspan=4, sticky="w")
         for v in (self.menu_key, self.key_delay, self.chain_timeout, self.pass_through, self.game_exe):
+            v.trace_add("write", lambda *_: self._set_dirty(True))
+        for v in self.dir_keys.values():
             v.trace_add("write", lambda *_: self._set_dirty(True))
 
         # Run bar
@@ -280,6 +296,7 @@ class App(ttk.Frame):
     def build_profile(self, bindings=None):
         s = dict(self.settings)
         s["menuKey"] = self.menu_key.get()
+        s["arrowKeys"] = {d: self.dir_keys[d].get() for d in "UDLR"}
         s["passThrough"] = bool(self.pass_through.get())
         s["gameExe"] = self.game_exe.get().strip()
         for key, var in (("keyDelayMs", self.key_delay), ("chainTimeoutMs", self.chain_timeout)):
@@ -300,6 +317,8 @@ class App(ttk.Frame):
         self.settings = settings
         self.bindings = [{"trigger": list(b["trigger"]), "stratagem": b["stratagem"]} for b in data.get("bindings", [])]
         self.menu_key.set(settings["menuKey"])
+        for d in "UDLR":
+            self.dir_keys[d].set(settings["arrowKeys"][d])
         self.key_delay.set(settings["keyDelayMs"])
         self.chain_timeout.set(settings["chainTimeoutMs"])
         self.pass_through.set(settings["passThrough"])
