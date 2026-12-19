@@ -126,15 +126,6 @@
     "unlock": "N/A"
   },
   {
-    "name": "Eagle Gas Airstrike",
-    "code": "URLR",
-    "permit": "Offensive Permit",
-    "category": "Eagle Strikes",
-    "cooldown": "15s",
-    "cost": "N/A",
-    "unlock": "N/A"
-  },
-  {
     "name": "Eagle Strafing Run",
     "code": "URR",
     "permit": "Offensive Permit",
@@ -169,6 +160,15 @@
     "cooldown": "15s",
     "cost": "4000 Requisition Slips",
     "unlock": "8"
+  },
+  {
+    "name": "Eagle Gas Airstrike",
+    "code": "URLR",
+    "permit": "Offensive Permit",
+    "category": "Eagle Strikes",
+    "cooldown": "15s",
+    "cost": "5000 Requisition Slips",
+    "unlock": "1"
   },
   {
     "name": "Eagle Napalm Airstrike",
@@ -360,20 +360,20 @@
     "unlock": "N/A"
   },
   {
-    "name": "CQC-20 Breaching Hammer",
-    "code": "DLRLU",
-    "permit": "Supply Permit",
-    "category": "Support Weapons",
-    "cooldown": "480s",
-    "cost": "75 Medals",
-    "unlock": "N/A"
-  },
-  {
     "name": "MGX-42 Bullet Storm",
     "code": "DLDRUL",
     "permit": "Supply Permit",
     "category": "Support Weapons",
     "cooldown": "70s",
+    "cost": "75 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "CQC-20 Breaching Hammer",
+    "code": "DLRLU",
+    "permit": "Supply Permit",
+    "category": "Support Weapons",
+    "cooldown": "480s",
     "cost": "75 Medals",
     "unlock": "N/A"
   },
@@ -396,24 +396,6 @@
     "unlock": "N/A"
   },
   {
-    "name": "EAT-411 Leveller",
-    "code": "DDLUD",
-    "permit": "Supply Permit",
-    "category": "Support Weapons",
-    "cooldown": "140s",
-    "cost": "85 Medals",
-    "unlock": "N/A"
-  },
-  {
-    "name": "EAT-700 Expendable Napalm",
-    "code": "DDLUL",
-    "permit": "Supply Permit",
-    "category": "Support Weapons",
-    "cooldown": "140s",
-    "cost": "85 Medals",
-    "unlock": "N/A"
-  },
-  {
     "name": "CQC-9 Defoliation Tool",
     "code": "DLRRD",
     "permit": "Supply Permit",
@@ -423,11 +405,11 @@
     "unlock": "N/A"
   },
   {
-    "name": "GL-52 De-Escalator",
-    "code": "DRULR",
+    "name": "EAT-411 Leveller",
+    "code": "DDLUD",
     "permit": "Supply Permit",
     "category": "Support Weapons",
-    "cooldown": "480s",
+    "cooldown": "140s",
     "cost": "85 Medals",
     "unlock": "N/A"
   },
@@ -441,8 +423,26 @@
     "unlock": "N/A"
   },
   {
-    "name": "B/MD C4 Pack",
-    "code": "DRUURU",
+    "name": "EAT-700 Expendable Napalm",
+    "code": "DDLUL",
+    "permit": "Supply Permit",
+    "category": "Support Weapons",
+    "cooldown": "100s",
+    "cost": "85 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "GL-52 De-Escalator",
+    "code": "DRULR",
+    "permit": "Supply Permit",
+    "category": "Support Weapons",
+    "cooldown": "480s",
+    "cost": "85 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "M-1000 Maxigun",
+    "code": "DLRDUU",
     "permit": "Supply Permit",
     "category": "Support Weapons",
     "cooldown": "480s",
@@ -450,26 +450,26 @@
     "unlock": "N/A"
   },
   {
-    "name": "MS-11 Solo Silo",
-    "code": "DURDD",
+    "name": "40-K Meltagun",
+    "code": "DLULLD",
     "permit": "Supply Permit",
     "category": "Support Weapons",
-    "cooldown": "180s",
+    "cooldown": "480s",
+    "cost": "110 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "DI-2 Shield Piercer",
+    "code": "DULRDU",
+    "permit": "Supply Permit",
+    "category": "Support Weapons",
+    "cooldown": "480s",
     "cost": "110 Medals",
     "unlock": "N/A"
   },
   {
     "name": "B/FLAM-80 Cremator",
     "code": "DDRDUU",
-    "permit": "Supply Permit",
-    "category": "Support Weapons",
-    "cooldown": "480s",
-    "cost": "110 Medals",
-    "unlock": "N/A"
-  },
-  {
-    "name": "CQC-1 One True Flag",
-    "code": "DLRRU",
     "permit": "Supply Permit",
     "category": "Support Weapons",
     "cooldown": "480s",
@@ -486,8 +486,8 @@
     "unlock": "N/A"
   },
   {
-    "name": "M-1000 Maxigun",
-    "code": "DLRDUU",
+    "name": "CQC-1 One True Flag",
+    "code": "DLRRU",
     "permit": "Supply Permit",
     "category": "Support Weapons",
     "cooldown": "480s",
@@ -497,15 +497,6 @@
   {
     "name": "LAS-44 Nova",
     "code": "DLRDD",
-    "permit": "Supply Permit",
-    "category": "Support Weapons",
-    "cooldown": "480s",
-    "cost": "110 Medals",
-    "unlock": "N/A"
-  },
-  {
-    "name": "40-K Meltagun",
-    "code": "DLULLD",
     "permit": "Supply Permit",
     "category": "Support Weapons",
     "cooldown": "480s",
@@ -626,6 +617,33 @@
     "permit": "Supply Permit",
     "category": "Backpacks",
     "cooldown": "480s",
+    "cost": "110 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "B/MD C4 Pack",
+    "code": "DRUURU",
+    "permit": "Supply Permit",
+    "category": "Utility",
+    "cooldown": "480s",
+    "cost": "110 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "MS-11 Solo Silo",
+    "code": "DURDD",
+    "permit": "Supply Permit",
+    "category": "Utility",
+    "cooldown": "180s",
+    "cost": "110 Medals",
+    "unlock": "N/A"
+  },
+  {
+    "name": "BOM-30 Stone Burner",
+    "code": "DRUDD",
+    "permit": "Supply Permit",
+    "category": "Utility",
+    "cooldown": "300s",
     "cost": "110 Medals",
     "unlock": "N/A"
   },
@@ -882,15 +900,6 @@
     "unlock": ""
   },
   {
-    "name": "Eagle Rearm",
-    "code": "UULUR",
-    "permit": "Other",
-    "category": "Mission Stratagems",
-    "cooldown": "0s",
-    "cost": "",
-    "unlock": ""
-  },
-  {
     "name": "Reinforce",
     "code": "UDRLU",
     "permit": "Other",
@@ -914,6 +923,42 @@
     "permit": "Other",
     "category": "Mission Stratagems",
     "cooldown": "0s",
+    "cost": "",
+    "unlock": ""
+  },
+  {
+    "name": "Eagle Rearm",
+    "code": "UULUR",
+    "permit": "Other",
+    "category": "Mission Stratagems",
+    "cooldown": "0s",
+    "cost": "",
+    "unlock": ""
+  },
+  {
+    "name": "Seismic Probe",
+    "code": "UULRDD",
+    "permit": "Other",
+    "category": "Mission Stratagems",
+    "cooldown": "27.5",
+    "cost": "",
+    "unlock": ""
+  },
+  {
+    "name": "SSSD Delivery (DDDDDUU)",
+    "code": "DDDDDUU",
+    "permit": "Other",
+    "category": "Mission Stratagems",
+    "cooldown": "8s",
+    "cost": "",
+    "unlock": ""
+  },
+  {
+    "name": "SSSD Delivery (DDDUU)",
+    "code": "DDDUU",
+    "permit": "Other",
+    "category": "Mission Stratagems",
+    "cooldown": "8s",
     "cost": "",
     "unlock": ""
   },
@@ -968,33 +1013,6 @@
     "permit": "Other",
     "category": "Mission Stratagems",
     "cooldown": "N/A",
-    "cost": "",
-    "unlock": ""
-  },
-  {
-    "name": "SSSD Delivery (DDDDDUU)",
-    "code": "DDDDDUU",
-    "permit": "Other",
-    "category": "Mission Stratagems",
-    "cooldown": "8s",
-    "cost": "",
-    "unlock": ""
-  },
-  {
-    "name": "SSSD Delivery (DDDUU)",
-    "code": "DDDUU",
-    "permit": "Other",
-    "category": "Mission Stratagems",
-    "cooldown": "8s",
-    "cost": "",
-    "unlock": ""
-  },
-  {
-    "name": "Seismic Probe",
-    "code": "UULRDD",
-    "permit": "Other",
-    "category": "Mission Stratagems",
-    "cooldown": "27.5",
     "cost": "",
     "unlock": ""
   },

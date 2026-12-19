@@ -34,7 +34,7 @@ for m in tok.finditer(t):
     tbl = m.group(0)
     if "Stratagem Code" not in tbl:
         continue
-    for row in re.findall(r'<tr>(.*?)</tr>', tbl, re.S):
+    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', tbl, re.S):
         tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
         if len(tds) < 3:
             continue
