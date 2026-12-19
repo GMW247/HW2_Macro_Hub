@@ -83,7 +83,7 @@ class Output(unittest.TestCase):
 
     def test_real_catalog(self):
         cat = g.load_catalog()
-        self.assertEqual(len(cat), 120)
+        self.assertEqual(len(cat), 122)
         self.assertEqual(cat["Orbital Precision Strike"], "RRU")
 
 

@@ -13,11 +13,11 @@ Orbital Laser,RDURD,Offensive Permit,Orbital Strikes,300s,10000 Requisition Slip
 Orbital Napalm Barrage,RRDLRU,Offensive Permit,Orbital Strikes,240s,10000 Requisition Slips,18
 Orbital Railcannon Strike,RUDDR,Offensive Permit,Orbital Strikes,180s,10000 Requisition Slips,20
 Eagle Fly By,UDDUUDDUU,Offensive Permit,Eagle Strikes,Unknown,N/A,N/A
-Eagle Gas Airstrike,URLR,Offensive Permit,Eagle Strikes,15s,N/A,N/A
 Eagle Strafing Run,URR,Offensive Permit,Eagle Strikes,15s,1500 Requisition Slips,1
 Eagle Airstrike,URDR,Offensive Permit,Eagle Strikes,15s,4000 Requisition Slips,1
 Eagle Cluster Bomb,URDDR,Offensive Permit,Eagle Strikes,15s,4000 Requisition Slips,3
 Eagle Smoke Strike,URUD,Offensive Permit,Eagle Strikes,15s,4000 Requisition Slips,8
+Eagle Gas Airstrike,URLR,Offensive Permit,Eagle Strikes,15s,5000 Requisition Slips,1
 Eagle Napalm Airstrike,URDU,Offensive Permit,Eagle Strikes,15s,5000 Requisition Slips,5
 Eagle 110mm Rocket Pods,URUL,Offensive Permit,Eagle Strikes,15s,7500 Requisition Slips,10
 Eagle 500kg Bomb,URDDD,Offensive Permit,Eagle Strikes,15s,10000 Requisition Slips,15
@@ -39,23 +39,22 @@ FAF-14 Spear,DDUDD,Supply Permit,Support Weapons,480s,9000 Requisition Slips,20
 RS-422 Railgun,DRDULR,Supply Permit,Support Weapons,480s,10000 Requisition Slips,20
 StA-X3 W.A.S.P. Launcher,DDUDR,Supply Permit,Support Weapons,480s,12000 Requisition Slips,20
 AMW-20 Apex,DLLUDL,Supply Permit,Support Weapons,480s,50 Medals,N/A
-CQC-20 Breaching Hammer,DLRLU,Supply Permit,Support Weapons,480s,75 Medals,N/A
 MGX-42 Bullet Storm,DLDRUL,Supply Permit,Support Weapons,70s,75 Medals,N/A
+CQC-20 Breaching Hammer,DLRLU,Supply Permit,Support Weapons,480s,75 Medals,N/A
 PLAS-45 Epoch,DLULR,Supply Permit,Support Weapons,480s,75 Medals,N/A
 S-11 Speargun,DRDLUR,Supply Permit,Support Weapons,480s,85 Medals,N/A
-EAT-411 Leveller,DDLUD,Supply Permit,Support Weapons,140s,85 Medals,N/A
-EAT-700 Expendable Napalm,DDLUL,Supply Permit,Support Weapons,140s,85 Medals,N/A
 CQC-9 Defoliation Tool,DLRRD,Supply Permit,Support Weapons,480s,85 Medals,N/A
-GL-52 De-Escalator,DRULR,Supply Permit,Support Weapons,480s,85 Medals,N/A
+EAT-411 Leveller,DDLUD,Supply Permit,Support Weapons,140s,85 Medals,N/A
 TX-41 Sterilizer,DLUDL,Supply Permit,Support Weapons,480s,85 Medals,N/A
-B/MD C4 Pack,DRUURU,Supply Permit,Support Weapons,480s,110 Medals,N/A
-MS-11 Solo Silo,DURDD,Supply Permit,Support Weapons,180s,110 Medals,N/A
-B/FLAM-80 Cremator,DDRDUU,Supply Permit,Support Weapons,480s,110 Medals,N/A
-CQC-1 One True Flag,DLRRU,Supply Permit,Support Weapons,480s,110 Medals,N/A
-GL-28 Belt-Fed Grenade Launcher,DLULUU,Supply Permit,Support Weapons,480s,110 Medals,N/A
+EAT-700 Expendable Napalm,DDLUL,Supply Permit,Support Weapons,100s,85 Medals,N/A
+GL-52 De-Escalator,DRULR,Supply Permit,Support Weapons,480s,85 Medals,N/A
 M-1000 Maxigun,DLRDUU,Supply Permit,Support Weapons,480s,110 Medals,N/A
-LAS-44 Nova,DLRDD,Supply Permit,Support Weapons,480s,110 Medals,N/A
 40-K Meltagun,DLULLD,Supply Permit,Support Weapons,480s,110 Medals,N/A
+DI-2 Shield Piercer,DULRDU,Supply Permit,Support Weapons,480s,110 Medals,N/A
+B/FLAM-80 Cremator,DDRDUU,Supply Permit,Support Weapons,480s,110 Medals,N/A
+GL-28 Belt-Fed Grenade Launcher,DLULUU,Supply Permit,Support Weapons,480s,110 Medals,N/A
+CQC-1 One True Flag,DLRRU,Supply Permit,Support Weapons,480s,110 Medals,N/A
+LAS-44 Nova,DLRDD,Supply Permit,Support Weapons,480s,110 Medals,N/A
 B-1 Supply Pack,DLDUUD,Supply Permit,Backpacks,480s,4000 Requisition Slips,1
 LIFT-850 Jump Pack,DUUDU,Supply Permit,Backpacks,480s,6000 Requisition Slips,8
 SH-20 Ballistic Shield Backpack,DLDDUL,Supply Permit,Backpacks,240s,6000 Requisition Slips,12
@@ -69,6 +68,9 @@ AX/ARC-3 K-9,DULURL,Supply Permit,Backpacks,480s,110 Medals,N/A
 LIFT-860 Hover Pack,DUUDLR,Supply Permit,Backpacks,480s,110 Medals,N/A
 AX/TX-13 Dog Breath,DULURU,Supply Permit,Backpacks,480s,110 Medals,N/A
 LIFT-182 Warp Pack,DLRDLR,Supply Permit,Backpacks,480s,110 Medals,N/A
+B/MD C4 Pack,DRUURU,Supply Permit,Utility,480s,110 Medals,N/A
+MS-11 Solo Silo,DURDD,Supply Permit,Utility,180s,110 Medals,N/A
+BOM-30 Stone Burner,DRUDD,Supply Permit,Utility,300s,110 Medals,N/A
 M-104 Incinerator FRV,LDRLDUU,Supply Permit,Vehicles,480s,N/A,N/A
 TD-110 Maelstrom,LDRDLDULR,Supply Permit,Vehicles,780s,N/A,N/A
 EXO-49 Emancipator Exosuit,LDRULDU,Supply Permit,Vehicles,420s,20000 Requisition Slips,25
@@ -97,19 +99,19 @@ E/GL-21 Grenadier Battlement,DRDLR,Defensive Permit,Emplacements,120s,10000 Requ
 MD-8 Gas Mines,DLLR,Defensive Permit,Emplacements,120s,12000 Requisition Slips,20
 E/AT-12 Anti-Tank Emplacement,DULRRR,Defensive Permit,Emplacements,180s,110 Medals,N/A
 Call In Super Destroyer,UUDDLRLR,Other,Mission Stratagems,N/A,,
-Eagle Rearm,UULUR,Other,Mission Stratagems,0s,,
 Reinforce,UDRLU,Other,Mission Stratagems,0s,,
 Resupply,DDUR,Other,Mission Stratagems,180s,,
 SoS Beacon,UDRU,Other,Mission Stratagems,0s,,
+Eagle Rearm,UULUR,Other,Mission Stratagems,0s,,
+Seismic Probe,UULRDD,Other,Mission Stratagems,27.5,,
+SSSD Delivery (DDDDDUU),DDDDDUU,Other,Mission Stratagems,8s,,
+SSSD Delivery (DDDUU),DDDUU,Other,Mission Stratagems,8s,,
 SEAF Artillery,RUUD,Other,Mission Stratagems,14s,,
 NUX-223 Hellbomb,DULDURDU,Other,Mission Stratagems,30s,,
 Super Earth Flag,DUDU,Other,Mission Stratagems,N/A,,
 Upload Data,LRUUU,Other,Mission Stratagems,N/A,,
 Tectonic Drill,UDUDUD,Other,Mission Stratagems,0s,,
 Tactical Video Camera,RDDULLU,Other,Mission Stratagems,N/A,,
-SSSD Delivery (DDDDDUU),DDDDDUU,Other,Mission Stratagems,8s,,
-SSSD Delivery (DDDUU),DDDUU,Other,Mission Stratagems,8s,,
-Seismic Probe,UULRDD,Other,Mission Stratagems,27.5,,
 Cargo Container,UUDDRD,Other,Mission Stratagems,0s,,
 Reinforcement Pods,LRUUU,Other,Mission Stratagems,N/A,,
 Prospecting Drill,DDLRDD,Other,Mission Stratagems,0s,,

@@ -20,7 +20,7 @@ The source is a saved copy of https://helldivers.wiki.gg/wiki/Stratagems. `extra
 
 Record fields: `name`, `code` (string of U/D/L/R), `permit`, `category`, `cooldown`, `cost`, `unlock`.
 
-Result: 120 stratagems. Exact duplicates are dropped. `SSSD Delivery` is listed with two different codes, so both are kept as `SSSD Delivery (DDDDDUU)` and `SSSD Delivery (DDDUU)`. Codes run 3 to 9 inputs. Nine-input codes (Orbital Confetti, Eagle Fly By, TD-110 Maelstrom, TD-220 Bastion, Call In Super Destroyer, NUX-223 Hellbomb, Aquifer Drill) come from the wiki and are kept as is. Re-run the extractor when the wiki is re-saved.
+Result: 122 stratagems. Exact duplicates are dropped. `SSSD Delivery` is listed with two different codes, so both are kept as `SSSD Delivery (DDDDDUU)` and `SSSD Delivery (DDDUU)`. Codes run 3 to 9 inputs. Nine-input codes (Orbital Confetti, Eagle Fly By, TD-110 Maelstrom, TD-220 Bastion, Call In Super Destroyer, NUX-223 Hellbomb, Aquifer Drill) come from the wiki and are kept as is. Re-run the extractor when the wiki is re-saved.
 
 ## 4. Architecture
 ```
