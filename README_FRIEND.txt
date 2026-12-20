@@ -9,7 +9,9 @@ BEFORE YOU START
    Pick the v2 installer. Macro Hub will offer to open this page if it
    cannot find AutoHotkey.
 2. Make sure your in-game stratagem controls are: menu = Ctrl (hold),
-   directions = arrow keys. (The menu key can be changed in the hub.)
+   directions = arrow keys. Both can be changed in the hub's Settings
+   panel (menu key: any key; direction keys: which keys the script
+   sends for each code input).
 
 RUN IT
 Double-click MacroHub.exe. No install needed.
