@@ -5,17 +5,18 @@ A small Windows app for Helldivers 2. Bind stratagems to keys or mouse buttons, 
 The hub writes an [AutoHotkey v2](https://www.autohotkey.com/) script from your bindings and runs it.
 
 ## Features
-- Searchable list of 120 stratagems with their codes.
+- Searchable list of 122 stratagems with their codes.
 - Single-button triggers (keyboard keys, mouse buttons).
 - Button chains: several buttons pressed in order trigger one stratagem (max 1 second between presses by default).
 - Hotkeys only fire while the Helldivers 2 window is active.
 - Profiles saved as JSON, so you can keep several loadouts.
 - Checks for conflicts before saving (duplicate triggers, a key used both alone and in a chain, reserved keys).
+- Changeable stratagem menu key (any allowed key) and direction keys (which keys the script sends for each code input).
 
 ## Requirements
 - Windows 10 or 11
 - [AutoHotkey v2](https://www.autohotkey.com/download/) installed
-- In-game stratagem controls: menu key held (default Ctrl), directions on the arrow keys
+- In-game stratagem controls: menu key held (default Ctrl, changeable in the hub), directions on the arrow keys (changeable in the hub)
 
 ## Use the exe
 Download `MacroHub.exe` from the Releases page and double-click it. Windows may show "Windows protected your PC" because the exe is not signed; click **More info**, then **Run anyway**.
