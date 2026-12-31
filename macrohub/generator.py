@@ -11,6 +11,7 @@ DEFAULT_SETTINGS = {
     "menuMode": "hold",
     "keyDelayMs": 30,
     "holdMs": 0,
+    "startDelayMs": 60,
     "chainTimeoutMs": 1000,
     "passThrough": True,
     "gameExe": "helldivers2.exe",
@@ -57,6 +58,7 @@ def validate(profile, catalog):
         raise ProfileError('settings.menuMode: only "hold" is supported')
     _int(settings, "keyDelayMs", 1, 500)
     _int(settings, "holdMs", 0, 500)
+    _int(settings, "startDelayMs", 0, 1000)
     _int(settings, "chainTimeoutMs", 100, 5000)
     if not isinstance(settings["passThrough"], bool):
         raise ProfileError("settings.passThrough must be true or false")
@@ -129,6 +131,7 @@ def generate(profile, catalog, profile_name="profile"):
     w(f"MenuKey := {_q(settings['menuKey'])}")
     w(f"KeyDelay := {settings['keyDelayMs']}")
     w(f"HoldMs := {settings['holdMs']}")
+    w(f"StartDelayMs := {settings['startDelayMs']}")
     w(f"ChainTimeoutMs := {settings['chainTimeoutMs']}")
     w("Dirs := Map(" + ", ".join(f'"{d}", {_q(k)}' for d, k in settings["arrowKeys"].items()) + ")")
     w("Busy := false")
@@ -155,9 +158,12 @@ def generate(profile, catalog, profile_name="profile"):
         w("    Busy := true")
         w("    Log('stratagem: ' code)")
         w("    try {")
+        w("        if StartDelayMs")
+        w("            Sleep StartDelayMs")
+        w("        else")
+        w("            Sleep KeyDelay * 2")
         w('        Send "{" MenuKey " down}"')
         w('        Log("  send: " MenuKey " down")')
-        w("        Sleep KeyDelay * 2")
         w("        for ch in StrSplit(code) {")
         w("            k := Dirs[ch]")
         w("            Log('  send: ' k ' down')")
@@ -224,8 +230,11 @@ def generate(profile, catalog, profile_name="profile"):
         w("        return")
         w("    Busy := true")
         w("    try {")
+        w("        if StartDelayMs")
+        w("            Sleep StartDelayMs")
+        w("        else")
+        w("            Sleep KeyDelay * 2")
         w('        Send "{" MenuKey " down}"')
-        w("        Sleep KeyDelay * 2")
         w("        for ch in StrSplit(code) {")
         w("            k := Dirs[ch]")
         w('            Send "{" k " down}"')

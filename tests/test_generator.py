@@ -53,6 +53,7 @@ class Validation(unittest.TestCase):
 
     def test_bad_settings(self):
         for s in ({"chainTimeoutMs": 0}, {"keyDelayMs": "x"}, {"holdMs": -1}, {"holdMs": 501},
+                  {"startDelayMs": -1}, {"startDelayMs": 1001},
                   {"gameExe": 'a" b.exe'},
                   {"menuKey": "Not A Key!"}, {"menuMode": "toggle"}, {"passThrough": 1},
                   {"debugLog": "yes"}):
@@ -75,6 +76,7 @@ class Output(unittest.TestCase):
         self.assertIn('MenuKey := "LCtrl"', out)
         self.assertIn("KeyDelay := 30", out)
         self.assertIn("HoldMs := 0", out)
+        self.assertIn("StartDelayMs := 60", out)
 
     def test_hold_ms(self):
         out = g.generate(prof((["F1"], "Reinforce"), holdMs=40), CAT)
@@ -82,6 +84,14 @@ class Output(unittest.TestCase):
         self.assertIn("if HoldMs", out)
         self.assertIn("Sleep HoldMs", out)
         self.assertIn("else", out)
+
+    def test_start_delay_ms(self):
+        out = g.generate(prof((["F1"], "Reinforce"), startDelayMs=120), CAT)
+        self.assertIn("StartDelayMs := 120", out)
+        self.assertIn("if StartDelayMs", out)
+        self.assertIn("Sleep StartDelayMs", out)
+        self.assertIn("else", out)
+        self.assertIn("Sleep KeyDelay * 2", out)
 
     def test_debug_log(self):
         out = g.generate(prof((["F1", "F2"], "Eagle Airstrike"), debugLog=True), CAT)
