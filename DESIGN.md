@@ -17,7 +17,7 @@ In scope:
 Out of scope for v1: gamepad triggers, one trigger running several stratagems, memory reading, injecting into the game process, any automation beyond sending the stratagem key sequence on a button press (no aimbot, no auto-throw, no timing from game state).
 
 ## 3. Data source
-A saved copy of the wiki's Stratagems page (HTML) is the input. `extract_stratagems.py` parses the tables and arrow images into `data/stratagems.json` and `data/stratagems.csv`.
+`STRATGEMS_MACRO_MAKER/Stratagems_-_The_Helldivers_Wiki_2026-11-23_11-27-14.html` is a saved wiki page. `extract_stratagems.py` parses the tables and arrow images into `data/stratagems.json` and `data/stratagems.csv`.
 
 Record fields: `name`, `code` (string of U/D/L/R), `permit`, `category`, `cooldown`, `cost`, `unlock`.
 
@@ -131,8 +131,9 @@ Tkinter captures keyboard keys and mouse buttons (including X buttons) while its
 | 3 | No gamepad in v1. Triggers are keyboard and mouse only. |
 | 4 | In-game menu key is Ctrl by default, held, but any allowed key can be chosen (dropdown + key press capture). In-game stratagem inputs default to the arrow keys (Up/Down/Left/Right) and are also user-changeable (Direction keys dropdowns). |
 | 5 | One trigger maps to exactly one stratagem. Button chains (several buttons pressed in order) are supported and trigger one stratagem. |
-| 6 | Hub source lives in the project folder. |
+| 6 | Hub lives in `MACRO_HUB/`. |
 | 7 | Click timing is user-tunable in Settings: `keyDelayMs` (gap between taps, 1..500 ms) and `holdMs` (how long each key is held, 0..500 ms, default 0 = instant tap). The menu key hold uses `keyDelayMs * 2` as before. |
+| 8 | Debug log: setting `debugLog` (bool, default false). When true, the generated script appends timestamped lines to `macrohub_debug.log` next to `macros.ahk`: every chain key press, chain progress, chain reset (bad chain / timeout) and every stratagem call. Used to diagnose timing problems where a press registers a bad chain. |
 
 Interpretation to confirm: "just the arrow keys for right now" is read as the arrow keys being the in-game stratagem direction inputs, so no WASD mapping in v1 (the mapping stays configurable in the profile).
 
@@ -163,5 +164,17 @@ The Settings panel has two spinboxes that shape how the generated script taps ke
 | `holdMs` | "Hold time (ms)" | 0..500 | `HoldMs` | Extra sleep between a key's down and up. 0 = instant tap; larger = key held longer. |
 
 Validation lives in `generator.validate` (`_int` for both). The GUI spinboxes use the same ranges. Old profiles without `holdMs` still load (DEFAULT_SETTINGS fills it). The menu key hold sleep stays `keyDelayMs * 2`.
+
+## 13c. Debug log
+Setting `debugLog` (bool, default false) turns on a log in the generated script. When true, the script appends timestamped lines to `macrohub_debug.log` beside `macros.ahk`:
+
+| Event | Line |
+|---|---|
+| Chain key pressed | `[HH:MM:SS.mmm] chain key: f1` |
+| Chain progress | `[HH:MM:SS.mmm] chain progress: f1 > f2` |
+| Chain reset (bad chain or timeout) | `[HH:MM:SS.mmm] chain reset` |
+| Stratagem fired | `[HH:MM:SS.mmm] stratagem: RDRD (Eagle Airstrike)` |
+
+Purpose: see the real order and timing of presses when a key registers a bad chain. The log is off by default; the Settings panel has a "Debug log" checkbox.
 - Mouse buttons come from a dropdown because Tk 8.6 does not reliably report side buttons.
 

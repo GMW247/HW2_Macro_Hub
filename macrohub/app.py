@@ -175,6 +175,10 @@ class App(ttk.Frame):
         ttk.Spinbox(st, textvariable=self.key_delay, from_=1, to=500, width=6).grid(row=0, column=3, sticky="w")
         ttk.Label(st, text="Hold time (ms)").grid(row=0, column=4, sticky="w", padx=(12, 0))
         ttk.Spinbox(st, textvariable=self.hold_ms, from_=0, to=500, width=6).grid(row=0, column=5, sticky="w")
+        ttk.Label(st, text="Debug log").grid(row=0, column=6, sticky="w", padx=(12, 0))
+        self.debug_log = tk.BooleanVar()
+        ttk.Checkbutton(st, text="Write macrohub_debug.log", variable=self.debug_log).grid(
+            row=0, column=7, sticky="w")
         ttk.Label(st, text="Chain max gap (ms)").grid(row=1, column=0, sticky="w")
         ttk.Spinbox(st, textvariable=self.chain_timeout, from_=100, to=5000, increment=100,
                     width=8).grid(row=1, column=1, sticky="w")
@@ -195,7 +199,8 @@ class App(ttk.Frame):
                   foreground="#666").grid(row=0, column=8, sticky="w")
         ttk.Checkbutton(st, text="Trigger keys still reach the game", variable=self.pass_through).grid(
             row=4, column=0, columnspan=4, sticky="w")
-        for v in (self.menu_key, self.key_delay, self.hold_ms, self.chain_timeout, self.pass_through, self.game_exe):
+        for v in (self.menu_key, self.key_delay, self.hold_ms, self.chain_timeout, self.pass_through,
+                  self.debug_log, self.game_exe):
             v.trace_add("write", lambda *_: self._set_dirty(True))
         for v in self.dir_keys.values():
             v.trace_add("write", lambda *_: self._set_dirty(True))
@@ -320,6 +325,7 @@ class App(ttk.Frame):
                 s[key] = int(var.get())
             except (tk.TclError, ValueError):
                 s[key] = None  # validator reports it
+        s["debugLog"] = bool(self.debug_log.get())
         return {"version": 1, "settings": s, "bindings": self.bindings if bindings is None else bindings}
 
     def load_profile(self, path):
@@ -338,6 +344,7 @@ class App(ttk.Frame):
         self.key_delay.set(settings["keyDelayMs"])
         self.hold_ms.set(settings["holdMs"])
         self.chain_timeout.set(settings["chainTimeoutMs"])
+        self.debug_log.set(settings["debugLog"])
         self.pass_through.set(settings["passThrough"])
         self.game_exe.set(settings["gameExe"])
         self.profile_path = path

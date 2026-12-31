@@ -54,7 +54,8 @@ class Validation(unittest.TestCase):
     def test_bad_settings(self):
         for s in ({"chainTimeoutMs": 0}, {"keyDelayMs": "x"}, {"holdMs": -1}, {"holdMs": 501},
                   {"gameExe": 'a" b.exe'},
-                  {"menuKey": "Not A Key!"}, {"menuMode": "toggle"}, {"passThrough": 1}):
+                  {"menuKey": "Not A Key!"}, {"menuMode": "toggle"}, {"passThrough": 1},
+                  {"debugLog": "yes"}):
             with self.assertRaises(g.ProfileError, msg=s):
                 g.validate(prof(**s), CAT)
 
@@ -81,6 +82,19 @@ class Output(unittest.TestCase):
         self.assertIn("if HoldMs", out)
         self.assertIn("Sleep HoldMs", out)
         self.assertIn("else", out)
+
+    def test_debug_log(self):
+        out = g.generate(prof((["F1", "F2"], "Eagle Airstrike"), debugLog=True), CAT)
+        self.assertIn("macrohub_debug.log", out)
+        self.assertIn("Log('chain key: ' key)", out)
+        self.assertIn("Log('chain reset (bad chain: ' key ')')", out)
+        self.assertIn("Log('stratagem: ' code)", out)
+        self.assertIn("Log('chain reset (timeout)')", out)
+
+    def test_debug_log_off(self):
+        out = g.generate(prof((["F1", "F2"], "Eagle Airstrike")), CAT)
+        self.assertNotIn("macrohub_debug.log", out)
+        self.assertNotIn("Log(", out)
 
     def test_no_pass_through(self):
         out = g.generate(prof((["F5"], "Reinforce"), passThrough=False), CAT)
