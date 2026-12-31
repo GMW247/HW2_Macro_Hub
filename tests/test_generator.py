@@ -52,7 +52,8 @@ class Validation(unittest.TestCase):
         g.validate(prof((["F1", "F2"], "Reinforce"), (["F1", "F3"], "Eagle Airstrike")), CAT)
 
     def test_bad_settings(self):
-        for s in ({"chainTimeoutMs": 0}, {"keyDelayMs": "x"}, {"gameExe": 'a" b.exe'},
+        for s in ({"chainTimeoutMs": 0}, {"keyDelayMs": "x"}, {"holdMs": -1}, {"holdMs": 501},
+                  {"gameExe": 'a" b.exe'},
                   {"menuKey": "Not A Key!"}, {"menuMode": "toggle"}, {"passThrough": 1}):
             with self.assertRaises(g.ProfileError, msg=s):
                 g.validate(prof(**s), CAT)
@@ -71,6 +72,15 @@ class Output(unittest.TestCase):
         self.assertIn('Chains["f1|f2|"] := "RDRD"', out)
         self.assertIn("ChainTimeoutMs := 1000", out)
         self.assertIn('MenuKey := "LCtrl"', out)
+        self.assertIn("KeyDelay := 30", out)
+        self.assertIn("HoldMs := 0", out)
+
+    def test_hold_ms(self):
+        out = g.generate(prof((["F1"], "Reinforce"), holdMs=40), CAT)
+        self.assertIn("HoldMs := 40", out)
+        self.assertIn("if HoldMs", out)
+        self.assertIn("Sleep HoldMs", out)
+        self.assertIn("else", out)
 
     def test_no_pass_through(self):
         out = g.generate(prof((["F5"], "Reinforce"), passThrough=False), CAT)
@@ -83,8 +93,11 @@ class Output(unittest.TestCase):
 
     def test_real_catalog(self):
         cat = g.load_catalog()
-        self.assertEqual(len(cat), 122)
+        self.assertEqual(len(cat), 125)
         self.assertEqual(cat["Orbital Precision Strike"], "RRU")
+        self.assertEqual(cat["Buzzard Mini-Nuke Strike"], "ULDDUU")
+        self.assertEqual(cat["Buzzard Napalm Barrage"], "ULLRDD")
+        self.assertEqual(cat["Buzzard Rearm"], "ULDRUU")
 
 
 @unittest.skipUnless(AHK.exists(), "AutoHotkey v2 not installed")

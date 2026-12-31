@@ -9,9 +9,7 @@ BEFORE YOU START
    Pick the v2 installer. Macro Hub will offer to open this page if it
    cannot find AutoHotkey.
 2. Make sure your in-game stratagem controls are: menu = Ctrl (hold),
-   directions = arrow keys. Both can be changed in the hub's Settings
-   panel (menu key: any key; direction keys: which keys the script
-   sends for each code input).
+   directions = arrow keys. (The menu key can be changed in the hub.)
 
 RUN IT
 Double-click MacroHub.exe. No install needed.
@@ -29,6 +27,12 @@ START THE MACROS
 Click "Save, generate & run macros". The status at the bottom turns green.
 Macros only work while the Helldivers 2 window is active.
 Click "Stop macros" to turn them off (or right-click the green H tray icon > Exit).
+
+CLICK TIMING
+In Settings you can tune how fast the macros tap keys:
+- Gap between taps (ms): pause after each press (default 30).
+- Hold time (ms): how long each key stays held before release
+  (default 0 = instant tap; raise it if the game misses taps).
 
 RULES
 - One trigger = one stratagem.
