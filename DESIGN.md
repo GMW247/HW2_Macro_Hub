@@ -17,7 +17,7 @@ In scope:
 Out of scope for v1: gamepad triggers, one trigger running several stratagems, memory reading, injecting into the game process, any automation beyond sending the stratagem key sequence on a button press (no aimbot, no auto-throw, no timing from game state).
 
 ## 3. Data source
-`the saved wiki page` is a saved wiki page. `extract_stratagems.py` parses the tables and arrow images into `data/stratagems.json` and `data/stratagems.csv`.
+A saved copy of the wiki's Stratagems page (HTML) is the input. `extract_stratagems.py` parses the tables and arrow images into `data/stratagems.json` and `data/stratagems.csv`.
 
 Record fields: `name`, `code` (string of U/D/L/R), `permit`, `category`, `cooldown`, `cost`, `unlock`.
 
@@ -131,7 +131,7 @@ Tkinter captures keyboard keys and mouse buttons (including X buttons) while its
 | 3 | No gamepad in v1. Triggers are keyboard and mouse only. |
 | 4 | In-game menu key is Ctrl by default, held, but any allowed key can be chosen (dropdown + key press capture). In-game stratagem inputs default to the arrow keys (Up/Down/Left/Right) and are also user-changeable (Direction keys dropdowns). |
 | 5 | One trigger maps to exactly one stratagem. Button chains (several buttons pressed in order) are supported and trigger one stratagem. |
-| 6 | Hub lives in `the project folder/`. |
+| 6 | Hub source lives in the project folder. |
 | 7 | Click timing is user-tunable in Settings: `keyDelayMs` (gap between taps, 1..500 ms) and `holdMs` (how long each key is held, 0..500 ms, default 0 = instant tap). The menu key hold uses `keyDelayMs * 2` as before. |
 
 Interpretation to confirm: "just the arrow keys for right now" is read as the arrow keys being the in-game stratagem direction inputs, so no WASD mapping in v1 (the mapping stays configurable in the profile).
