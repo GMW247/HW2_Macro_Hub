@@ -15,38 +15,5 @@
       "R": "Right"
     }
   },
-  "bindings": [
-    {
-      "trigger": [
-        "l"
-      ],
-      "stratagem": "AX/ARC-3 K-9"
-    },
-    {
-      "trigger": [
-        "o"
-      ],
-      "stratagem": "ARC-3 Arc Thrower"
-    },
-    {
-      "trigger": [
-        "i"
-      ],
-      "stratagem": "A/MG-43 Machine Gun Sentry"
-    },
-    {
-      "trigger": [
-        "k"
-      ],
-      "stratagem": "A/MLS-4X Rocket Sentry"
-    },
-    {
-      "trigger": [
-        "y",
-        "u",
-        "j"
-      ],
-      "stratagem": "Orbital 380mm HE Barrage"
-    }
-  ]
+  "bindings": []
 }
