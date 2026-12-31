@@ -4,6 +4,7 @@
     "menuKey": "LCtrl",
     "menuMode": "hold",
     "keyDelayMs": 30,
+    "holdMs": 0,
     "chainTimeoutMs": 1000,
     "passThrough": true,
     "gameExe": "helldivers2.exe",
