@@ -161,6 +161,7 @@ class App(ttk.Frame):
         st.grid(row=2, column=0, sticky="ew")
         self.menu_key = tk.StringVar()
         self.key_delay = tk.IntVar()
+        self.hold_ms = tk.IntVar()
         self.chain_timeout = tk.IntVar()
         self.pass_through = tk.BooleanVar()
         self.game_exe = tk.StringVar()
@@ -170,8 +171,10 @@ class App(ttk.Frame):
                                        state="readonly", width=10)
         self.menu_combo.grid(row=0, column=1, sticky="w")
         self.menu_combo.bind("<Key>", self._on_menu_key)
-        ttk.Label(st, text="Key delay (ms)").grid(row=0, column=2, sticky="w", padx=(12, 0))
+        ttk.Label(st, text="Gap between taps (ms)").grid(row=0, column=2, sticky="w", padx=(12, 0))
         ttk.Spinbox(st, textvariable=self.key_delay, from_=1, to=500, width=6).grid(row=0, column=3, sticky="w")
+        ttk.Label(st, text="Hold time (ms)").grid(row=0, column=4, sticky="w", padx=(12, 0))
+        ttk.Spinbox(st, textvariable=self.hold_ms, from_=0, to=500, width=6).grid(row=0, column=5, sticky="w")
         ttk.Label(st, text="Chain max gap (ms)").grid(row=1, column=0, sticky="w")
         ttk.Spinbox(st, textvariable=self.chain_timeout, from_=100, to=5000, increment=100,
                     width=8).grid(row=1, column=1, sticky="w")
@@ -192,7 +195,7 @@ class App(ttk.Frame):
                   foreground="#666").grid(row=0, column=8, sticky="w")
         ttk.Checkbutton(st, text="Trigger keys still reach the game", variable=self.pass_through).grid(
             row=4, column=0, columnspan=4, sticky="w")
-        for v in (self.menu_key, self.key_delay, self.chain_timeout, self.pass_through, self.game_exe):
+        for v in (self.menu_key, self.key_delay, self.hold_ms, self.chain_timeout, self.pass_through, self.game_exe):
             v.trace_add("write", lambda *_: self._set_dirty(True))
         for v in self.dir_keys.values():
             v.trace_add("write", lambda *_: self._set_dirty(True))
@@ -311,7 +314,8 @@ class App(ttk.Frame):
         s["arrowKeys"] = {d: self.dir_keys[d].get() for d in "UDLR"}
         s["passThrough"] = bool(self.pass_through.get())
         s["gameExe"] = self.game_exe.get().strip()
-        for key, var in (("keyDelayMs", self.key_delay), ("chainTimeoutMs", self.chain_timeout)):
+        for key, var in (("keyDelayMs", self.key_delay), ("holdMs", self.hold_ms),
+                         ("chainTimeoutMs", self.chain_timeout)):
             try:
                 s[key] = int(var.get())
             except (tk.TclError, ValueError):
@@ -332,6 +336,7 @@ class App(ttk.Frame):
         for d in "UDLR":
             self.dir_keys[d].set(settings["arrowKeys"][d])
         self.key_delay.set(settings["keyDelayMs"])
+        self.hold_ms.set(settings["holdMs"])
         self.chain_timeout.set(settings["chainTimeoutMs"])
         self.pass_through.set(settings["passThrough"])
         self.game_exe.set(settings["gameExe"])

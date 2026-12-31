@@ -10,6 +10,7 @@ DEFAULT_SETTINGS = {
     "menuKey": "LCtrl",
     "menuMode": "hold",
     "keyDelayMs": 30,
+    "holdMs": 0,
     "chainTimeoutMs": 1000,
     "passThrough": True,
     "gameExe": "helldivers2.exe",
@@ -54,6 +55,7 @@ def validate(profile, catalog):
     if settings["menuMode"] != "hold":
         raise ProfileError('settings.menuMode: only "hold" is supported')
     _int(settings, "keyDelayMs", 1, 500)
+    _int(settings, "holdMs", 0, 500)
     _int(settings, "chainTimeoutMs", 100, 5000)
     if not isinstance(settings["passThrough"], bool):
         raise ProfileError("settings.passThrough must be true or false")
@@ -123,6 +125,7 @@ def generate(profile, catalog, profile_name="profile"):
     w("")
     w(f"MenuKey := {_q(settings['menuKey'])}")
     w(f"KeyDelay := {settings['keyDelayMs']}")
+    w(f"HoldMs := {settings['holdMs']}")
     w(f"ChainTimeoutMs := {settings['chainTimeoutMs']}")
     w("Dirs := Map(" + ", ".join(f'"{d}", {_q(k)}' for d, k in settings["arrowKeys"].items()) + ")")
     w("Busy := false")
@@ -143,7 +146,10 @@ def generate(profile, catalog, profile_name="profile"):
     w("        for ch in StrSplit(code) {")
     w("            k := Dirs[ch]")
     w('            Send "{" k " down}"')
-    w("            Sleep KeyDelay")
+    w("            if HoldMs")
+    w("                Sleep HoldMs")
+    w("            else")
+    w("                Sleep KeyDelay")
     w('            Send "{" k " up}"')
     w("            Sleep KeyDelay")
     w("        }")
