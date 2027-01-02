@@ -116,7 +116,7 @@ def _q(s):
     return '"' + s.replace("`", "``").replace('"', '`"') + '"'
 
 
-def generate(profile, catalog, profile_name="profile"):
+def generate(profile, catalog, profile_name="profile", key_log=False):
     settings, bindings = validate(profile, catalog)
     pre = "~*" if settings["passThrough"] else "*"
     singles = [b for b in bindings if len(b["trigger"]) == 1]
@@ -288,18 +288,41 @@ def generate(profile, catalog, profile_name="profile"):
         w("    SetTimer ResetChain, -ChainTimeoutMs")
         w("}")
     w("")
+    if key_log:
+        w("KeyLogFile := A_ScriptDir \"\\macrohub_keylog.log\"")
+        w("KeyLog(line) {")
+        w("    FileAppend FormatTime(, 'HH:mm:ss') '.' SubStr(A_MSec, 1, 3) ' ' line \"`n\", KeyLogFile")
+        w("}")
+        w("KeyLog('script started, logging every trigger key Windows delivers')")
+        w("")
+        # Every key Windows delivers, whether or not Macro Hub binds it. This is the
+        # ground truth for "was that really a CapsLock press?".
+        w("*CapsLock:: KeyLog('CAPSLOCK arrived (VK 0x14)')")
+        w("*ScrollLock:: KeyLog('SCROLLLOCK arrived (VK 0x91)')")
+        w("*NumpadDiv:: KeyLog('NumpadDiv arrived')")
+        w("*NumpadMult:: KeyLog('NumpadMult arrived')")
+        w("*NumpadSub:: KeyLog('NumpadSub arrived')")
+        w("*NumpadAdd:: KeyLog('NumpadAdd arrived')")
+        w("*NumpadDot:: KeyLog('NumpadDot arrived')")
+        w("")
     w(f"#HotIf WinActive({_q('ahk_exe ' + settings['gameExe'])})")
     for b in singles:
         k = b["trigger"][0]
-        w(f"{pre}{k}:: CallStratagem({_q(b['code'])})  ; {b['stratagem']}")
+        log = "KeyLog('trigger: " + k + " down')\n    " if key_log else ""
+        w(f"{pre}{k}:: {log}CallStratagem({_q(b['code'])})  ; {b['stratagem']}")
     seen = []
     for b in chains:
         for k in b["trigger"]:
             if k not in seen:
                 seen.append(k)
     for k in seen:
-        w(f"{pre}{k}:: ChainKey({_q(k.lower())})")
+        log = f"KeyLog('trigger: {k.lower()} down')" if key_log else ""
+        w(f"{pre}{k}:: {log}ChainKey({_q(k.lower())})")
     w("#HotIf")
+    if key_log:
+        w("")
+        w("*CapsLock:: KeyLog('CAPSLOCK arrived at AHK (Windows delivered VK 0x14 here)')")
+        w("*ScrollLock:: KeyLog('SCROLLLOCK arrived at AHK')")
     return "\n".join(L) + "\n"
 
 

@@ -2,13 +2,14 @@
 import ctypes
 import json
 import pathlib
+import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from tkinter import font as tkfont
 
 import webbrowser
 
-from . import generator, keys, paths, runner
+from . import diag, generator, keys, paths, runner
 
 PROFILES = paths.PROFILES
 DEFAULT_PROFILE = paths.DEFAULT_PROFILE
@@ -213,6 +214,9 @@ class App(ttk.Frame):
         bar.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
         self.status = ttk.Label(bar, text="", font=("Segoe UI", 10, "bold"))
         self.status.pack(side="left")
+        self.key_log = tk.BooleanVar()
+        ttk.Checkbutton(bar, text="Log every key Windows delivers", variable=self.key_log).pack(side="right", padx=4)
+        ttk.Button(bar, text="Record keys to log...", command=self.record_keys).pack(side="right", padx=4)
         ttk.Button(bar, text="Stop macros", command=self.stop_macros).pack(side="right")
         ttk.Button(bar, text="Save, generate & run macros", command=self.save_generate_run).pack(side="right", padx=4)
         ttk.Button(bar, text="Save profile", command=self.save_profile).pack(side="right")
@@ -412,7 +416,8 @@ class App(ttk.Frame):
         if not self.save_profile():
             return
         try:
-            script = generator.generate(self.build_profile(), self.catalog, self.profile_path.stem)
+            script = generator.generate(self.build_profile(), self.catalog, self.profile_path.stem,
+                                        key_log=self.key_log.get())
         except generator.ProfileError as e:
             messagebox.showerror("Profile has a problem", str(e))
             return
@@ -444,6 +449,28 @@ class App(ttk.Frame):
     def stop_macros(self):
         self.runner.stop()
         self.status.configure(text="Stopping...", foreground="orange")
+
+    # ---------- diagnostics ----------
+    def record_keys(self, seconds=20):
+        """Record the keyboard events Windows delivers, for the misread-key diagnosis."""
+        log = paths.USER_DIR / "macrohub_keytrace.log"
+        self.status.configure(text=f"Recording keys for {seconds}s - keep this window focused",
+                             foreground="orange")
+        threading.Thread(target=self._record_keys_worker, args=(seconds, log), daemon=True).start()
+
+    def _record_keys_worker(self, seconds, log):
+        try:
+            n = diag.watch(seconds, log)
+        except Exception as e:  # a failed trace must not take the GUI down
+            self.after(0, lambda: messagebox.showerror("Key trace failed", str(e)))
+            self.after(0, lambda: self.status.configure(text="○ Macros stopped", foreground="gray"))
+            return
+        self.after(0, lambda: self._trace_done(log, n))
+
+    def _trace_done(self, log, n):
+        self.status.configure(text=f"○ Macros stopped", foreground="gray")
+        messagebox.showinfo("Key trace finished",
+                            f"{n} key events written to:\n{log}\n\nSend this file back.")
 
     def _poll_status(self):
         if self.runner.is_running():

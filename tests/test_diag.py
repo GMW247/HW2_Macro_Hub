@@ -1,0 +1,44 @@
+import unittest
+
+from macrohub import diag, generator as g
+
+
+class KeyNames(unittest.TestCase):
+    def test_known_vks(self):
+        self.assertEqual(diag.key_name(0x14), "CapsLock")
+        self.assertEqual(diag.key_name(0x6F), "NumpadDiv")
+        self.assertEqual(diag.key_name(0x70), "F1")
+        self.assertEqual(diag.key_name(0x41), "a")
+
+    def test_unknown_falls_back(self):
+        self.assertEqual(diag.key_name(0x999), "VK 0x999")
+
+
+class Watch(unittest.TestCase):
+    def test_watch_writes_header_and_counts(self):
+        import pathlib, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "k.log"
+            n = diag.watch(0.2, p)
+            self.assertEqual(n, 0)
+            self.assertIn("--- trace started", p.read_text())
+
+
+class GeneratorKeyLog(unittest.TestCase):
+    CAT = {"Eagle Airstrike": "RDRD"}
+
+    def test_off_by_default(self):
+        out = g.generate({"version": 1, "settings": {}, "bindings": [
+            {"trigger": ["F1"], "stratagem": "Eagle Airstrike"}]}, self.CAT)
+        self.assertNotIn("KeyLog", out)
+
+    def test_on_logs_triggers_and_capslock(self):
+        out = g.generate({"version": 1, "settings": {}, "bindings": [
+            {"trigger": ["F1"], "stratagem": "Eagle Airstrike"}]}, self.CAT, key_log=True)
+        self.assertIn("macrohub_keylog.log", out)
+        self.assertIn("KeyLog('trigger: F1 down')", out)
+        self.assertIn("*CapsLock:: KeyLog(", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
