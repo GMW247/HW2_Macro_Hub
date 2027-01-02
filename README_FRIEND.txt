@@ -49,3 +49,19 @@ Use "Save profile as..." / "Open profile..." to keep several loadouts.
 IF THE GAME IGNORES THE KEYS
 Close the hub, right-click MacroHub.exe > "Run as administrator", and start
 the macros again.
+
+SENDING US A LOG (diagnosing missing or wrong inputs)
+Two logs can be captured, and both are useful:
+
+1. "Log every key Windows delivers" (checkbox on the bottom bar).
+   Tick it, then click "Save, generate & run macros". The generated script
+   writes Documents\MacroHub\macrohub_keylog.log: every trigger key Windows
+   actually delivered, with a timestamp, plus explicit lines if CapsLock or
+   ScrollLock ever arrives. This proves whether a key was misread.
+
+2. "Record keys to log..." (button on the bottom bar).
+   Click it, then press your keys as fast as you would in game. Keep the
+   Macro Hub window focused while you press. After the count-down a box shows
+   the file: Documents\MacroHub\macrohub_keytrace.log
+
+Send us both files plus your profile (Documents\MacroHub\profiles\*.json).
