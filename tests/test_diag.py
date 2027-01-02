@@ -15,11 +15,13 @@ class KeyNames(unittest.TestCase):
 
 
 class Watch(unittest.TestCase):
-    def test_watch_writes_header_and_counts(self):
-        import pathlib, tempfile
+    def test_watch_stops_on_event(self):
+        import pathlib, tempfile, threading
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d) / "k.log"
-            n = diag.watch(0.2, p)
+            stop = threading.Event()
+            stop.set()  # already stopped: the loop must not run
+            n = diag.watch(stop, p)
             self.assertEqual(n, 0)
             self.assertIn("--- trace started", p.read_text())
 

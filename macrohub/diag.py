@@ -34,8 +34,8 @@ def _stamp():
     return time.strftime("%H:%M:%S") + f".{int(time.time() * 1000) % 1000:03d}"
 
 
-def watch(seconds, log_path, on_line=None):
-    """Record keyboard events for `seconds` and append them to log_path.
+def watch(stop_event, log_path, on_line=None):
+    """Record keyboard events until `stop_event` is set, appending to log_path.
 
     Returns the number of key events recorded.
     """
@@ -49,10 +49,9 @@ def watch(seconds, log_path, on_line=None):
             on_line(name, down)
 
     msg = wt.MSG()
-    stop_at = time.monotonic() + seconds
-    while time.monotonic() < stop_at:
+    while not stop_event.is_set():
         if user32.PeekMessageW(ctypes.byref(msg), None, 0, 0, 1) == 0:
-            time.sleep(0.005)  # no message pending; stay responsive to Ctrl+C
+            time.sleep(0.005)  # no message pending; stay responsive to the stop flag
             continue
         if msg.message == 0x0003:  # WM_QUIT
             break

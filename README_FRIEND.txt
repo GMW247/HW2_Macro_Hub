@@ -59,9 +59,10 @@ Two logs can be captured, and both are useful:
    actually delivered, with a timestamp, plus explicit lines if CapsLock or
    ScrollLock ever arrives. This proves whether a key was misread.
 
-2. "Record keys to log..." (button on the bottom bar).
-   Click it, then press your keys as fast as you would in game. Keep the
-   Macro Hub window focused while you press. After the count-down a box shows
-   the file: Documents\MacroHub\macrohub_keytrace.log
+2. "Record keys" (button on the bottom bar).
+   Click it to start, press your keys as fast as you would in game, then
+   click it again ("Stop key trace") to finish. Keep the Macro Hub window
+   focused while you press. The file is written when you stop:
+   Documents\MacroHub\macrohub_keytrace.log
 
 Send us both files plus your profile (Documents\MacroHub\profiles\*.json).

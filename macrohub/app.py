@@ -63,6 +63,7 @@ class App(ttk.Frame):
         self.trigger = []
         self.recording = False
         self.dirty = False
+        self._trace_stop = None  # threading.Event while the key trace runs; None when stopped
         self._build()
         self.pack(fill="both", expand=True)
         if pathlib.Path(profile_path).exists():
@@ -216,7 +217,8 @@ class App(ttk.Frame):
         self.status.pack(side="left")
         self.key_log = tk.BooleanVar()
         ttk.Checkbutton(bar, text="Log every key Windows delivers", variable=self.key_log).pack(side="right", padx=4)
-        ttk.Button(bar, text="Record keys to log...", command=self.record_keys).pack(side="right", padx=4)
+        self.trace_btn = ttk.Button(bar, text="Record keys", command=self.toggle_trace)
+        self.trace_btn.pack(side="right", padx=4)
         ttk.Button(bar, text="Stop macros", command=self.stop_macros).pack(side="right")
         ttk.Button(bar, text="Save, generate & run macros", command=self.save_generate_run).pack(side="right", padx=4)
         ttk.Button(bar, text="Save profile", command=self.save_profile).pack(side="right")
@@ -451,24 +453,35 @@ class App(ttk.Frame):
         self.status.configure(text="Stopping...", foreground="orange")
 
     # ---------- diagnostics ----------
-    def record_keys(self, seconds=20):
-        """Record the keyboard events Windows delivers, for the misread-key diagnosis."""
+    def toggle_trace(self):
+        """Start or stop the Windows keyboard trace. Toggle, not a timed run."""
+        if self._trace_stop is not None:
+            stop, self._trace_stop = self._trace_stop, None  # claim the stop before clearing
+            stop.set()
+            self.trace_btn.configure(text="Record keys")
+            return
+        self._trace_stop = threading.Event()
         log = paths.USER_DIR / "macrohub_keytrace.log"
-        self.status.configure(text=f"Recording keys for {seconds}s - keep this window focused",
-                             foreground="orange")
-        threading.Thread(target=self._record_keys_worker, args=(seconds, log), daemon=True).start()
+        self.trace_btn.configure(text="Stop key trace")
+        self.status.configure(text="Recording keys - keep this window focused", foreground="orange")
+        threading.Thread(target=self._record_keys_worker, args=(self._trace_stop, log), daemon=True).start()
 
-    def _record_keys_worker(self, seconds, log):
+    def _record_keys_worker(self, stop, log):
         try:
-            n = diag.watch(seconds, log)
+            n = diag.watch(stop, log)
         except Exception as e:  # a failed trace must not take the GUI down
             self.after(0, lambda: messagebox.showerror("Key trace failed", str(e)))
-            self.after(0, lambda: self.status.configure(text="○ Macros stopped", foreground="gray"))
+            self.after(0, self._trace_reset)
             return
         self.after(0, lambda: self._trace_done(log, n))
 
+    def _trace_reset(self):
+        self._trace_stop = None
+        self.trace_btn.configure(text="Record keys")
+        self.status.configure(text="○ Macros stopped", foreground="gray")
+
     def _trace_done(self, log, n):
-        self.status.configure(text=f"○ Macros stopped", foreground="gray")
+        self._trace_reset()
         messagebox.showinfo("Key trace finished",
                             f"{n} key events written to:\n{log}\n\nSend this file back.")
 
