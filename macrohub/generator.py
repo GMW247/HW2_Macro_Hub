@@ -6,6 +6,9 @@ from . import keys
 
 from .paths import DATA_FILE as DATA
 
+# Keys the diagnostic log watches for, even when the profile does not bind them.
+WATCH_KEYS = ("CapsLock", "ScrollLock", "NumpadDiv", "NumpadMult", "NumpadSub", "NumpadAdd", "NumpadDot")
+
 DEFAULT_SETTINGS = {
     "menuKey": "LCtrl",
     "menuMode": "hold",
@@ -288,22 +291,20 @@ def generate(profile, catalog, profile_name="profile", key_log=False):
         w("    SetTimer ResetChain, -ChainTimeoutMs")
         w("}")
     w("")
-    if key_log:
+    bound_keys = {k.lower() for b in bindings for k in b["trigger"]}
+    watched = [k for k in WATCH_KEYS if k.lower() not in bound_keys]
+    if key_log and watched:
         w("KeyLogFile := A_ScriptDir \"\\macrohub_keylog.log\"")
         w("KeyLog(line) {")
         w("    FileAppend FormatTime(, 'HH:mm:ss') '.' SubStr(A_MSec, 1, 3) ' ' line \"`n\", KeyLogFile")
         w("}")
-        w("KeyLog('script started, logging every trigger key Windows delivers')")
+        w("KeyLog('script started, logging trigger keys Windows delivers')")
         w("")
-        # Every key Windows delivers, whether or not Macro Hub binds it. This is the
-        # ground truth for "was that really a CapsLock press?".
-        w("*CapsLock:: KeyLog('CAPSLOCK arrived (VK 0x14)')")
-        w("*ScrollLock:: KeyLog('SCROLLLOCK arrived (VK 0x91)')")
-        w("*NumpadDiv:: KeyLog('NumpadDiv arrived')")
-        w("*NumpadMult:: KeyLog('NumpadMult arrived')")
-        w("*NumpadSub:: KeyLog('NumpadSub arrived')")
-        w("*NumpadAdd:: KeyLog('NumpadAdd arrived')")
-        w("*NumpadDot:: KeyLog('NumpadDot arrived')")
+        # Keys the profile does NOT bind: log them if Windows ever delivers them.
+        # Bound triggers already log through their own hotkey, so they are skipped
+        # here -- AHK v2 rejects a duplicate hotkey definition.
+        for k in watched:
+            w(f"*{k}:: KeyLog('UNBOUND key arrived: {k}')")
         w("")
     w(f"#HotIf WinActive({_q('ahk_exe ' + settings['gameExe'])})")
     for b in singles:
@@ -319,10 +320,6 @@ def generate(profile, catalog, profile_name="profile", key_log=False):
         log = f"KeyLog('trigger: {k.lower()} down')" if key_log else ""
         w(f"{pre}{k}:: {log}ChainKey({_q(k.lower())})")
     w("#HotIf")
-    if key_log:
-        w("")
-        w("*CapsLock:: KeyLog('CAPSLOCK arrived at AHK (Windows delivered VK 0x14 here)')")
-        w("*ScrollLock:: KeyLog('SCROLLLOCK arrived at AHK')")
     return "\n".join(L) + "\n"
 
 

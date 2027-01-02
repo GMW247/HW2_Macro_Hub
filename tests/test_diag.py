@@ -39,6 +39,21 @@ class GeneratorKeyLog(unittest.TestCase):
         self.assertIn("KeyLog('trigger: F1 down')", out)
         self.assertIn("*CapsLock:: KeyLog(", out)
 
+    def test_no_duplicate_hotkey_when_bound(self):
+        # A watched key that the profile also binds must appear once, not twice.
+        # AHK v2 exits with "Duplicate hotkey" otherwise.
+        out = g.generate({"version": 1, "settings": {}, "bindings": [
+            {"trigger": ["CapsLock"], "stratagem": "Eagle Airstrike"}]}, self.CAT, key_log=True)
+        self.assertEqual(out.count("*CapsLock::"), 1)
+        self.assertIn("KeyLog('trigger: CapsLock down')", out)
+
+    def test_no_duplicate_hotkey_when_numpad_bound(self):
+        out = g.generate({"version": 1, "settings": {}, "bindings": [
+            {"trigger": ["NumpadDiv", "NumpadMult"], "stratagem": "Eagle Airstrike"}]},
+            self.CAT, key_log=True)
+        self.assertEqual(out.count("*NumpadDiv::"), 1)
+        self.assertEqual(out.count("*NumpadMult::"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
